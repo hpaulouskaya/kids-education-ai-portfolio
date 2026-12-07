@@ -1,0 +1,62 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794808968567,
+      "tag": "0000_stories_and_shares_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794808996763,
+      "tag": "0001_revoke_anon_story_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795326537235,
+      "tag": "0002_stories_saved_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795641930415,
+      "tag": "0003_story_deletion",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795642307697,
+      "tag": "0004_tighten_deleted_stories_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795732220845,
+      "tag": "0005_sharing_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795732784820,
+      "tag": "0006_share_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795908258022,
+      "tag": "0007_ai_quota_foundation",
+      "breakpoints": true
+    }
+  ]
+}

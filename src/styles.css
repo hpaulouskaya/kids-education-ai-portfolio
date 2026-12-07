@@ -1,0 +1,79 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito Sans", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-scene-1: var(--scene-1);
+  --color-scene-2: var(--scene-2);
+  --color-scene-3: var(--scene-3);
+  --color-scene-4: var(--scene-4);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.975 0.014 80);
+  --foreground: oklch(0.27 0.03 40);
+  --card: oklch(0.995 0.006 80);
+  --card-foreground: oklch(0.27 0.03 40);
+  --popover: oklch(0.995 0.006 80);
+  --popover-foreground: oklch(0.27 0.03 40);
+  --primary: oklch(0.6 0.13 35);
+  --primary-foreground: oklch(0.99 0.01 80);
+  --secondary: oklch(0.93 0.035 150);
+  --secondary-foreground: oklch(0.32 0.05 150);
+  --muted: oklch(0.945 0.018 75);
+  --muted-foreground: oklch(0.5 0.03 50);
+  --accent: oklch(0.92 0.05 75);
+  --accent-foreground: oklch(0.35 0.06 55);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.02 70);
+  --input: oklch(0.88 0.025 70);
+  --ring: oklch(0.6 0.13 35);
+  --scene-1: oklch(0.88 0.06 60);
+  --scene-2: oklch(0.88 0.05 150);
+  --scene-3: oklch(0.87 0.05 230);
+  --scene-4: oklch(0.88 0.06 15);
+  --shadow-soft: 0 20px 50px -24px oklch(0.45 0.08 40 / 0.35);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
