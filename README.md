@@ -22,6 +22,16 @@ A parent describes a real situation or a topic their child is curious about. The
 - **Read-only sharing** through revocable links, with time-limited image access.
 - **Cost controls:** per-user and global daily AI quotas, reserved before any paid AI call.
 
+## Key AI challenges & lessons learned
+
+- **Valid is not good.** Early stories met the six-scene format but resolved conflicts too quickly, with thin motivations. Rather than regenerating outputs, the founder treated narrative depth as a product requirement and restructured the prompt around motivations, competing wishes, meaningful choices and consequences.
+- **Adults misjudge child comprehension.** Informal read-alouds showed figurative language, unfamiliar words and multi-step questions confusing children even when adults rated the story well. The prompts now require concrete language and simpler, staged discussion questions.
+- **Positive is not the same as helpful.** A story with a passive adult was rated favorably at first; the founder challenged that rating. The quality criteria now require realistic support and accept several plausible endings.
+- **Illustration quality has several dimensions.** Attractiveness, character continuity and fidelity to the scene are separate checks, addressed through character sheets, a scene 1 reference image and scene-specific staging.
+- **439 passing tests prove the software, not the story.**
+
+Details: [AI Quality & Evaluation](docs/AI_QUALITY_AND_EVALUATION.md#development-experiments-selected)
+
 ## Architecture at a glance
 
 - **React 19 + TanStack Start** (file-based routing, server functions, SSR), with Tailwind and shadcn/ui.

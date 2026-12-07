@@ -102,6 +102,63 @@ These tests protect **behaviour that has already been decided**: for example, th
 | Output | Pass/fail | Defects, prompt refinements, accept/reject decisions |
 | Limits | Mocks do not prove live provider or database behaviour | Small, informal, not independent; no measured outcomes |
 
+## Development experiments (selected)
+
+These are real iterations taken from the project's development records. **"Observed evidence"** means founder observations and informal read-aloud feedback, not measured results. The **interventions** are prompt and pipeline changes implemented with the AI coding agent; they can be read in the source.
+
+### 1. Narrative depth
+
+| | |
+|---|---|
+| **Observed problem** | Generated stories passed the six-scene format but resolved conflicts too quickly. In the initial mock story the teasing stopped almost immediately, leaving little room to notice feelings, weigh choices or discuss consequences. Later generated stories stayed shallow despite prompt tweaks. |
+| **Quality requirement** | Narrative depth is a product requirement, not a formatting detail: clear motivations, conflicting wishes, changing options and believable consequences. |
+| **Intervention** | 1. The project developed a **manually authored reference story** (not a generated output) about children with conflicting play preferences and revised it several times. The founder rejected an ending that implicitly rewarded agreement over other valid choices. 2. When a newly **generated** story still felt shallow next to the reference, the project ran a structural prompt experiment instead of regenerating again. It added a private narrative plan, competing wishes, causal progression, meaningful choices and consequences, a flexible six-scene guide, short reference excerpts with explicit anti-copy instructions, and a larger scene-length allowance. See the `NARRATIVE PLAN`, `NARRATIVE DEVELOPMENT` and `TEXTURE EXAMPLES` sections of `SYSTEM` in `src/lib/story-ai.server.ts`. |
+| **Observed evidence** | An informal read-aloud suggested more engagement with the richer **reference** story. Comprehension and learning transfer were not established. |
+| **Remaining limitation** | The prompt change is implemented, but there is no evidence that generated stories now reach consistent narrative depth. |
+
+### 2. Age-appropriate comprehension
+
+| | |
+|---|---|
+| **Observed problem** | Informal read-alouds showed a gap between adult judgement and child comprehension. Problems included: <ul><li>figurative language that obscured the literal events</li><li>unfamiliar words that interrupted the story</li><li>repeated arithmetic examples that buried the event behind the emotional lesson</li><li>discussion questions that an adult had to rephrase before the child could answer</li></ul> |
+| **Quality requirement** | A child of the stated age must follow the story and answer the questions without adult translation. |
+| **Intervention** | The prompts now require concrete language, picturable events and useful adult support. Discussion questions follow a fixed order: a concrete story moment, then an alternative choice, then a link to real life. For ages 5–6 each question needs only one reasoning step. See the `AGE-APPROPRIATE LANGUAGE` and `DISCUSSION QUESTIONS` sections in `src/lib/story-ai.server.ts`. |
+| **Observed evidence** | The read-aloud observations above motivated the change. No comprehension evaluation after the change is reported. |
+| **Remaining limitation** | Age adaptation is not systematic, and no comprehension improvement was measured. |
+
+### 3. Emotional realism
+
+| | |
+|---|---|
+| **Observed problem** | A generated story about peer teasing was initially judged favourably, but a nearby adult stayed passive while the teasing continued and the child got little practical help. The founder challenged that assessment, and informal child feedback reinforced the concern. A separate experiment showed that a child might reasonably choose to play with other peers rather than compromise. |
+| **Quality requirement** | Advice in a story must be realistic and usable, not merely positive. Adult support must fit the situation while preserving the child's agency, and more than one outcome can be valid. |
+| **Intervention** | The quality criteria and prompt were revised. See `SUPPORT WHEN IT FITS`, `MANY REASONABLE ENDINGS` and `AVOID FORMULAS` in `SYSTEM`. |
+| **Observed evidence** | The founder's challenge to the initial assessment, reinforced by informal child feedback, and the play-partner experiment above. No systematic re-evaluation after the change is reported. |
+| **Remaining limitation** | Generated stories still vary. Whether a given story's support and outcome are appropriate remains a parent-review decision. |
+
+### 4. Illustration consistency
+
+| | |
+|---|---|
+| **Observed problem** | The first experiments showed that visual appeal, character continuity across scenes, and faithfulness to the scene's action are **separate** quality dimensions; a picture can succeed on one and fail another. |
+| **Quality requirement** | The founder required recognisable characters, clear actions, readable emotions, simple shapes and little clutter for mobile reading. |
+| **Intervention** | Built in stages: a one-scene experiment (style and readability), then a two-scene experiment (continuity), then the full six-scene experience. The two-scene experiment supported using the complete scene 1 picture as the reference for scenes 2–6. Today's pipeline (`src/lib/illustration-ai.server.ts`) adds: <ul><li>**character sheets** from `planScene`, reused unchanged across scenes</li><li>a per-scene **staging direction** (camera, focus, must-show evidence, setting)</li><li>**composition memory**, which compares framing with the previous scene's direction</li><li>an image prompt that uses the reference only for appearance and style, not composition</li></ul> |
+| **Observed evidence** | Founder-reviewed examples showed recognisable characters and varied framing. |
+| **Remaining limitation** | Minor inconsistencies remain. Consistency was not measured statistically and is not guaranteed. |
+
+### What these experiments show about evaluation
+
+A schema-valid response is not necessarily a good educational story. The project kept separate checks for:
+- schema and software correctness
+- qualitative narrative evaluation
+- illustration continuity and fidelity to the scene
+- parent approval
+- manual functional acceptance
+- automated regression tests
+- release readiness
+
+The 439 passing tests are evidence about software regressions in the documented environment. They say nothing about educational effectiveness, consistent narrative quality or reliable image generation.
+
 ## Historical production acceptance
 
 As of **6 December 2026**, for the **published application at commit `cb1ae1c`**:

@@ -62,6 +62,35 @@ Each milestone followed the same loop:
 
 Milestone codes (e.g. `M5.6B.3`, `M5.7A.3`) still appear in source comments as traces of this process.
 
+## Why the founder kept iterating
+
+The AI could produce **structurally valid** stories from the start. The reason to keep iterating was that valid output was not yet **good enough to read to a child**. Each round started from a qualitative observation, turned it into an explicit requirement, and only then changed the prompt or pipeline:
+
+| What the founder observed | Product decision |
+|---|---|
+| Conflicts resolved too fast; motivations were thin | Narrative depth became a release-quality requirement. The prompt was restructured rather than outputs simply being regenerated. |
+| Adults rated stories well that children struggled to follow | Child comprehension, not adult approval, became the reference for language and discussion questions |
+| A "positive" story offered unrealistic help | Advice must be realistic; several outcomes are acceptable, with no single moral answer |
+| Pictures could look good yet lose the characters or misstate the scene | Appeal, continuity and fidelity to the scene are judged separately, and illustration was built up in stages (1 scene → 2 scenes → 6 scenes) |
+
+Details of each experiment: [AI Quality & Evaluation → Development experiments](AI_QUALITY_AND_EVALUATION.md#development-experiments-selected).
+
+Informal child feedback informed these decisions. It was not formal user research and is not evidence of learning outcomes.
+
+## Why two educational modes
+
+The second mode began with a real parent question: how do you explain proteins, fats and carbohydrates to a young child? The founder recognised that explaining facts needs a different story strategy, and a different way of judging quality, than working through feelings.
+
+| | *Feelings & Everyday Life* | *Explore & Discover* |
+|---|---|---|
+| Story engine | Conflicting wishes, feelings, choices, consequences | Curiosity, active exploration, observable evidence, applying what was learned |
+| Main quality risk | Unrealistic advice, rushed resolution, moralising | Factual errors, lecturing, oversimplified "good/bad" framing |
+| Prompt | `SYSTEM` | `DISCOVER_SYSTEM` (selected by story type, `src/lib/story-ai.server.ts`) |
+
+The mode was shaped by a **manually developed** nutrition adventure. It was revised to clarify the role of fats and to avoid simplistic good-food/bad-food framing. Informal feedback suggested the adventure format was appealing, but whether children retained the terminology remained uncertain.
+
+The two modes share the six-scene format, parent review, illustrations and the reading experience. Only the generation strategy differs.
+
 ## Parent-centered design
 
 Concrete examples in the product:
